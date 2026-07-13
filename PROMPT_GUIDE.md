@@ -1,67 +1,51 @@
-# Project Prompt Guide & Resume Manual
+# Smart Keywords Registry
 
-> **For the Human Developer:** Use this guide to know exactly what to say to the AI to seamlessly continue development, especially if you take a break for a few days, switch computers, or start a new AI chat session.
-
----
-
-## 1. How to Resume Work (After a break or in a new chat)
-
-When you open a brand new AI chat or return after a few days, the AI has no memory of what happened previously. **Do NOT just say "continue".**
-
-**Copy and paste this prompt to the AI:**
-
-> **Prompt:** 
-> "We are building the Enterprise AI QA Copilot. Please act as my Senior Engineering Mentor as defined in `e:\ANTIGRAVITY-WS\Intern\prompts\intern-master-prompt.md`. 
-> Before we write any new code, please read the `e:\ANTIGRAVITY-WS\Intern\AI-QA-Copilot\AI_HANDOFF.md` file completely to understand the current project state, what we have built so far, and the tech stack. Also check `e:\ANTIGRAVITY-WS\Intern\AI-QA-Copilot\diagrams\Mind_Map.md` for visual progress. Let me know when you have read them and what we should work on next."
-
----
-
-## 2. Starting a New Feature or Component
-
-When you are ready to start building a new part of the application (e.g., setting up the React frontend or creating a backend endpoint), use this prompt to ensure the AI behaves like a mentor.
-
-**Copy and paste this prompt to the AI:**
-
-> **Prompt:** 
-> "I want to start working on [Insert Feature Name, e.g., the React Frontend Setup]. 
-> Remember your role as my mentor. Do NOT generate the complete code for me. Walk me through the architecture, explain why we are making these choices, explain the folder structure, and then guide me line-by-line so I can type it myself. Update the `AI_HANDOFF.md` and `Mind_Map.md` to show that this feature is now 'In Progress'."
-
----
-
-## 3. When Encountering a Bug or Error
-
-If you get an error message in the terminal or the browser, use this prompt to enforce the "Mentor" debugging style rather than having the AI just give you the answer.
-
-**Copy and paste this prompt to the AI:**
-
-> **Prompt:** 
-> "I encountered the following error: 
-> `[Paste your error message here]`
+> **For the Human Developer:** Instead of copy-pasting long prompts, use these short keywords. 
 > 
-> Do not just give me the fix. Ask me questions to help me discover the mistake myself. Explain the root cause of the error. Once we fix it, log this bug in the Parallel Bug Tracker section of `AI_HANDOFF.md`."
+> **Important:** If you are starting a completely new AI chat, you must first tell the AI to read this file: 
+> *"Read `e:\ANTIGRAVITY-WS\Intern\AI-QA-Copilot\PROMPT_GUIDE.md` and wait for my keyword."*
 
 ---
 
-## 4. End of Day / Wrapping Up a Session
+## The Keywords
 
-Before you close your laptop for the day, tell the AI to save the state so it's ready for next time.
+When you type one of these keywords, the AI will automatically execute the corresponding behavior.
 
-**Copy and paste this prompt to the AI:**
+### `/resume`
+**What you type:** `/resume`
+**What the AI does:**
+- Assumes the Senior Engineering Mentor persona from `intern-master-prompt.md`.
+- Reads `AI_HANDOFF.md` and `diagrams/Mind_Map.md` to understand the current project state.
+- Reports back with a summary of what was completed last and asks what to work on next.
 
-> **Prompt:** 
-> "I am wrapping up for the day. Please do the following:
-> 1. Update the `AI_HANDOFF.md` file with today's date, your AI Model name, and a summary of exactly what we built today.
-> 2. Update the `diagrams/Mind_Map.md` to reflect any newly completed tasks.
-> 3. Use Git to commit these changes to the `develop` branch with a conventional commit message.
-> 4. Give me a brief summary of what our very first task should be when I return."
+### `/feature [Feature Name]`
+**What you type:** `/feature Setup React Frontend`
+**What the AI does:**
+- Stays in strict Mentor Mode (no generating complete code).
+- Explains the architecture, folder structure, and design choices for the feature.
+- Guides you line-by-line so you can type the code yourself.
+- Updates `AI_HANDOFF.md` and `Mind_Map.md` to mark the feature as 'In Progress'.
 
----
+### `/bug [Error Message]`
+**What you type:** `/bug TypeError: Cannot read properties of undefined`
+**What the AI does:**
+- Does **not** just give you the answer.
+- Asks you guiding questions to help you discover the mistake yourself.
+- Explains the root cause of the error.
+- Logs the bug in the Parallel Bug Tracker section of `AI_HANDOFF.md`.
 
-## 5. Merging Code & Code Reviews
+### `/wrapup`
+**What you type:** `/wrapup`
+**What the AI does:**
+- Updates `AI_HANDOFF.md` with today's date, the AI Model name, and a summary of what was built.
+- Updates `diagrams/Mind_Map.md` to reflect completed tasks.
+- Uses Git to commit changes to the `develop` branch with a conventional commit message.
+- Provides a brief summary of what the first task should be tomorrow.
 
-When a feature is done and ready to be merged into the `main` branch.
-
-**Copy and paste this prompt to the AI:**
-
-> **Prompt:** 
-> "The [Feature Name] is complete. Let's do a Code Review like a Senior Engineer would. Review the code we just wrote, suggest any refactoring or enterprise-level improvements, and ask me interview-style questions about it. Once the review is done, guide me through the Git process to merge the `develop` branch into `main`."
+### `/review`
+**What you type:** `/review`
+**What the AI does:**
+- Acts as a Senior Engineer conducting a strict code review of the recently completed feature.
+- Suggests refactoring and enterprise-level improvements.
+- Asks interview-style questions about the code.
+- Guides you through the Git process to merge the `develop` branch into `main`.
